@@ -1,78 +1,97 @@
 {
-    "name": "SanthoshDsubramani Apps",
-    "subtitle": "for self",
-    "description": "nahhh",
-    "iconURL": "https://raw.githubusercontent.com/santhosh-D-subramani/val-shop-today-public/1d59c88f340e29243c6e59a4416c69cb4d4fac24/assets/play_store_512.png",
-    "website": "https://santhoshdsubramani.in",
-    "tintColor": "#4185A9",
-    "apps": [
+  "name": "SanthoshDsubramani Apps",
+  "subtitle": "for self",
+  "description": "nahhh",
+  "iconURL": "https://raw.githubusercontent.com/santhosh-D-subramani/val-shop-today-public/1d59c88f340e29243c6e59a4416c69cb4d4fac24/assets/play_store_512.png",
+  "website": "https://santhoshdsubramani.in",
+  "tintColor": "#4185A9",
+  "apps": [
+    {
+      "name": "ValShop",
+      "bundleIdentifier": "com.santhoshDsubramani.val_shop",
+      "developerName": "Santhosh Subramani",
+      "subtitle": "track daily store of valorant",
+      "localizedDescription": "",
+      "iconURL": "https://raw.githubusercontent.com/santhosh-D-subramani/val-shop-today-public/1d59c88f340e29243c6e59a4416c69cb4d4fac24/assets/play_store_512.png",
+      "tintColor": "#5CA399",
+      "versions": [
         {
-            "name": "ValShop",
-            "bundleIdentifier": "com.santhoshDsubramani.val_shop",
-            "developerName": "Santhosh Subramani",
-            "subtitle": "track daily store of valorant",
-            "localizedDescription": "",
-            "iconURL": "https://raw.githubusercontent.com/santhosh-D-subramani/val-shop-today-public/1d59c88f340e29243c6e59a4416c69cb4d4fac24/assets/play_store_512.png",
-            "tintColor": "#5CA399",
-            "versions": [
-                {
-                    "version": "1.4.92",
-                    "date": "2026-11-27T19:30:15.072Z",
-                    "size": 14223487,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.92/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.92"
-                },
-                {
-                    "version": "1.4.97",
-                    "date": "2026-11-02T15:46:22.628Z",
-                    "size": 14236858,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.97/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.97"
-                },
-                {
-                    "version": "1.4.96",
-                    "date": "2026-11-02T13:28:22.757Z",
-                    "size": 14222340,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.96/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.96"
-                },
-                {
-                    "version": "1.4.91",
-                    "date": "2026-09-07T05:55:33.545Z",
-                    "size": 14207472,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.91/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.91"
-                },
-                {
-                    "version": "1.4.87",
-                    "date": "2026-09-07T05:33:16.515Z",
-                    "size": 13665140,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.87/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.87"
-                },
-                {
-                    "version": "1.4.84",
-                    "date": "2026-09-01T16:37:07.760Z",
-                    "size": 13841212,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.84/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.84"
-                },
-                {
-                    "version": "1.4.43",
-                    "date": "2026-08-24T04:45:07.758Z",
-                    "size": 14205339,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.43/ValShop.ipa",
-                    "localizedDescription": "Automated build 1.4.43"
-                },
-                {
-                    "version": "1.4.3",
-                    "date": "2026-08-24T00:00:00-00:00",
-                    "size": 14155776,
-                    "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/latest/ValShop.ipa",
-                    "localizedDescription": "Initial manual release."
-                }
-            ]
+          "version": "1.4.92",
+          "date": "2026-11-27T19:30:15.072Z",
+          "size": 14223487,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.92/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.92"
+        },
+        {
+          "version": "1.4.97",
+          "date": "2026-11-02T15:46:22.628Z",
+          "size": 14236858,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.97/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.97"
+        },
+        {
+          "version": "1.4.96",
+          "date": "2026-11-02T13:28:22.757Z",
+          "size": 14222340,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.96/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.96"
+        },
+        {
+          "version": "1.4.91",
+          "date": "2026-09-07T05:55:33.545Z",
+          "size": 14207472,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.91/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.91"
+        },
+        {
+          "version": "1.4.87",
+          "date": "2026-09-07T05:33:16.515Z",
+          "size": 13665140,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.87/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.87"
+        },
+        {
+          "version": "1.4.84",
+          "date": "2026-09-01T16:37:07.760Z",
+          "size": 13841212,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.84/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.84"
+        },
+        {
+          "version": "1.4.43",
+          "date": "2026-08-24T04:45:07.758Z",
+          "size": 14205339,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/v1.4.43/ValShop.ipa",
+          "localizedDescription": "Automated build 1.4.43"
+        },
+        {
+          "version": "1.4.3",
+          "date": "2026-08-24T00:00:00-00:00",
+          "size": 14155776,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/latest/ValShop.ipa",
+          "localizedDescription": "Initial manual release."
         }
-    ],
-    "news": []
+      ]
+    },
+    {
+      "name": "HelperCo",
+      "bundleIdentifier": "com.example.helperCom",
+      "developerName": "Santhosh",
+      "localizedDescription": "HelperCo iOS app.",
+      "version": "1.0.11",
+      "versionDate": "2026-12-13T14:59:26-00:00",
+      "size": 12296230,
+      "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/helperco-latest/HelperCo.ipa",
+      "versions": [
+        {
+          "version": "1.0.11",
+          "date": "2026-12-13T14:59:26-00:00",
+          "size": 12296230,
+          "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/helperco-latest/HelperCo.ipa",
+          "localizedDescription": "Build 1"
+        }
+      ]
+    }
+  ],
+  "news": []
 }
