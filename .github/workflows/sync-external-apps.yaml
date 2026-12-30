@@ -1,0 +1,169 @@
+name: Sync External Apps
+
+on:
+  schedule:
+    # Runs every 6 hours (adjust as needed)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync_external:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main
+
+      - name: Check upstream releases and update source.json
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import urllib.request
+
+          SOURCE_PATH = "source.json"
+          MAX_DESC_LEN = 2000
+
+          APPS = [
+              {
+                  "repo": "huami1314/Facet",
+                  "name": "Facet",
+                  "bundleIdentifier": "com.huami.facet",
+                  "developerName": "huami1314",
+                  "subtitle": "Wallet card face, status bar & system customization",
+                  "localizedDescription": "iOS Wallet card face, status bar & system customization utility (iOS 26.0–27.4 beta & TrollStore).",
+                  "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+              },
+              {
+                  "repo": "huami1314/GestaltX",
+                  "name": "GestaltX",
+                  "bundleIdentifier": "com.huami.gestultx",
+                  "developerName": "huami1314",
+                  "subtitle": "MobileGestalt editor for iOS",
+                  "localizedDescription": "A MobileGestalt editor for iOS 27.0 – 27.4 Beta, featuring region-code tweaks, device presets, and backups.",
+                  "iconURL": "https://raw.githubusercontent.com/huami1314/GestaltX/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+              },
+          ]
+
+          def fetch_latest_ipa_release(repo: str):
+              url = f"https://api.github.com/repos/{repo}/releases?per_page=10"
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "val-shop-today-public-sync",
+              }
+              token = os.environ.get("GITHUB_TOKEN")
+              if token:
+                  headers["Authorization"] = f"Bearer {token}"
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  releases = json.loads(resp.read().decode("utf-8"))
+
+              for rel in releases:
+                  if rel.get("draft"):
+                      continue
+                  # Match .ipa only (skip .tipa TrollStore packages)
+                  asset = next(
+                      (a for a in rel.get("assets", []) if a.get("name", "").lower().endswith(".ipa")),
+                      None,
+                  )
+                  if asset:
+                      return rel, asset
+              return None, None
+
+          with open(SOURCE_PATH, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          updated = []
+
+          for cfg in APPS:
+              rel, asset = fetch_latest_ipa_release(cfg["repo"])
+              if not rel or not asset:
+                  print(f"Skipping {cfg['name']}: no release with .ipa asset found")
+                  continue
+
+              version = rel["tag_name"].lstrip("v")
+              pub_date = rel.get("published_at") or rel.get("created_at")
+              size = int(asset["size"])
+              download_url = asset["browser_download_url"]
+              body = (rel.get("body") or "").strip()
+              if not body:
+                  body = f"{cfg['name']} v{version}"
+              elif len(body) > MAX_DESC_LEN:
+                  body = body[:MAX_DESC_LEN].rstrip() + "..."
+
+              app = next(
+                  (a for a in data.get("apps", []) if a.get("bundleIdentifier") == cfg["bundleIdentifier"]),
+                  None,
+              )
+
+              if app is None:
+                  app = {
+                      "name": cfg["name"],
+                      "bundleIdentifier": cfg["bundleIdentifier"],
+                      "developerName": cfg["developerName"],
+                      "subtitle": cfg["subtitle"],
+                      "localizedDescription": cfg["localizedDescription"],
+                      "iconURL": cfg["iconURL"],
+                      "versions": [],
+                  }
+                  data.setdefault("apps", []).append(app)
+
+              versions = app.setdefault("versions", [])
+              latest_existing = versions[0] if versions else None
+
+              if (
+                  latest_existing
+                  and latest_existing.get("version") == version
+                  and latest_existing.get("downloadURL") == download_url
+                  and latest_existing.get("size") == size
+                  and app.get("version") == version
+              ):
+                  print(f"{cfg['name']} is already up to date (v{version})")
+                  continue
+
+              new_entry = {
+                  "version": version,
+                  "date": pub_date,
+                  "size": size,
+                  "downloadURL": download_url,
+                  "localizedDescription": body,
+              }
+
+              app["version"] = version
+              app["versionDate"] = pub_date
+              app["size"] = size
+              app["downloadURL"] = download_url
+              app["versions"] = [v for v in versions if v.get("version") != version]
+              app["versions"].insert(0, new_entry)
+
+              updated.append(f"{cfg['name']} v{version}")
+              print(f"Updated {cfg['name']} -> v{version}")
+
+          if updated:
+              with open(SOURCE_PATH, "w", encoding="utf-8") as f:
+                  json.dump(data, f, indent=2, ensure_ascii=False)
+                  f.write("\n")
+
+          github_output = os.environ.get("GITHUB_OUTPUT")
+          if github_output:
+              with open(github_output, "a", encoding="utf-8") as f:
+                  f.write(f"updated={'true' if updated else 'false'}\n")
+                  f.write(f"summary={', '.join(updated)}\n")
+          EOF
+
+      - name: Commit and push
+        if: steps.sync.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git diff --cached --quiet && echo "No changes" || git commit -m "Sync external apps: ${{ steps.sync.outputs.summary }}"
+          git push origin main
