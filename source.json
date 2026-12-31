@@ -197,6 +197,13 @@
       "iconURL": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "versions": [
         {
+          "version": "2.3.2",
+          "date": "2026-12-31T22:20:58Z",
+          "size": 3764999,
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.2/jinsb.ipa",
+          "localizedDescription": "- KeyboardStyle: fixed keys that did not type with the Picture and Colour looks (#109). The Black look was not affected.\n- KeyboardStyle: the picture also covers the row of suggestions.\n\nTested on iPhone Duo (iOS 27.1), cover display: typing works with Picture and Colour. Not tested: other iPhones, the inner display, the row of suggestions."
+        },
+        {
           "version": "2.3.1",
           "date": "2026-12-31T21:05:12Z",
           "size": 3764559,
@@ -204,10 +211,10 @@
           "localizedDescription": "- KeyboardStyle: fixed \"The keyboard could not be prepared\" / \"no usable the app thread\", which kept every look from working on some iPhones (#108).\n\nTested on iPhone Duo (iOS 27.1): the keyboard still gets its look. The iPhone from the report was not available, so the fix itself is not tested there."
         }
       ],
-      "version": "2.3.1",
-      "versionDate": "2026-12-31T21:05:12Z",
-      "size": 3764559,
-      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.1/jinsb.ipa"
+      "version": "2.3.2",
+      "versionDate": "2026-12-31T22:20:58Z",
+      "size": 3764999,
+      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.2/jinsb.ipa"
     },
     {
       "name": "YouTube Plus (iOS17+)",
