@@ -197,6 +197,13 @@
       "iconURL": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "versions": [
         {
+          "version": "2.4.0",
+          "date": "2027-01-01T05:08:17Z",
+          "size": 3972490,
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.4.0/jinsb.ipa",
+          "localizedDescription": "- 2nd, ClipLog, RealActionButton and Themes keep running after jinsb is closed, until the next respring (#107 by @ezzuldinSt).\n- MilkyWay: the keyboard works in a window, buttons and name are in line (keyboard method found by @not-nullptr, #116).\n- ClipLog: new switch to save only when the list is opened, for those who get the paste prompt at every copy.\n- Atria: icon names are hidden with the grid's own setting.\n- Sources: the same source can't be added twice, clearer note for a tweak that is off (from #104 by @Jond-ie).\n- LabelFade: no invisible names when no opacity was set (#53 by @Beey1234567).\n\nTested on iPhone Duo, iOS 27.1 (outer screen): injection, 2nd staying after jinsb is closed, typing in a MilkyWay window (Safari), minimise, restore, close.\nNot tested: the other tweaks after jinsb is closed, MilkyWay on iPad, in landscape and on the inner screen, the new ClipLog switch.\n\nKnown: when a MilkyWay window is minimised while typing, the keyboard stays until the window is opened again or closed.\n\nNetHUD still needs jinsb open when its readout is beside the bell. Unsigned: sign it with your own tool."
+        },
+        {
           "version": "2.3.2",
           "date": "2026-12-31T22:20:58Z",
           "size": 3764999,
@@ -211,10 +218,10 @@
           "localizedDescription": "- KeyboardStyle: fixed \"The keyboard could not be prepared\" / \"no usable the app thread\", which kept every look from working on some iPhones (#108).\n\nTested on iPhone Duo (iOS 27.1): the keyboard still gets its look. The iPhone from the report was not available, so the fix itself is not tested there."
         }
       ],
-      "version": "2.3.2",
-      "versionDate": "2026-12-31T22:20:58Z",
-      "size": 3764999,
-      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.2/jinsb.ipa"
+      "version": "2.4.0",
+      "versionDate": "2027-01-01T05:08:17Z",
+      "size": 3972490,
+      "downloadURL": "https://github.com/34306/jinsb/releases/download/2.4.0/jinsb.ipa"
     },
     {
       "name": "YouTube Plus (iOS17+)",
