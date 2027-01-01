@@ -164,6 +164,12 @@ jobs:
                       "com.google.ios.youtubemusic",
                   ],
               },
+              {
+                  "url": "https://raw.githubusercontent.com/barismd/BariStore/altsource/apps.json",
+                  "bundleIdentifiers": [
+                      "com.willfaust.madeora",
+                  ],
+              },
           ]
 
           def fetch_json(url: str):
