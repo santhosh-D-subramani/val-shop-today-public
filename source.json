@@ -112,14 +112,14 @@
       "developerName": "Santhosh",
       "localizedDescription": "MangaGo iOS app.",
       "version": "0.4.2",
-      "versionDate": "2027-01-02T13:12:19-00:00",
-      "size": 28780957,
+      "versionDate": "2027-01-02T13:22:14-00:00",
+      "size": 28791976,
       "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/mangago-latest/MangaGo-v0.4.2.ipa",
       "versions": [
         {
           "version": "0.4.2",
-          "date": "2027-01-02T13:12:19-00:00",
-          "size": 28780957,
+          "date": "2027-01-02T13:22:14-00:00",
+          "size": 28791976,
           "downloadURL": "https://github.com/santhosh-D-subramani/val-shop-today-public/releases/download/mangago-latest/MangaGo-v0.4.2.ipa",
           "localizedDescription": "Automated build v0.4.2 (build 1)"
         }
